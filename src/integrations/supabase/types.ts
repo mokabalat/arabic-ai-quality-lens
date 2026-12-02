@@ -27,6 +27,7 @@ export type Database = {
           role: string | null
           timeline: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           deploying?: string | null
