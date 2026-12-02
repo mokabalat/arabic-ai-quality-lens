@@ -10,3 +10,8 @@
 - [x] Add Arabic typing animation and lighten the inner dotted ring.
 - [x] Refresh shield favicons and verify their public availability.
 - [x] Add Google Analytics using the public browser connection while preserving static hosting.
+- [x] Change the About heading to “Arabic AI quality and LLM evaluation consultants” without changing its styling.
+- [x] Add page-specific canonical URLs and Apache redirects for duplicate URL variants.
+- [x] Check the preview hydration warning; all six public pages now load without browser errors.
+- [x] Retire the unused public contact-submission API and anonymous database writes without deleting stored data.
+- [x] Verify the preview build, all tests, static-export rules, prerendered metadata, and the visible About change.

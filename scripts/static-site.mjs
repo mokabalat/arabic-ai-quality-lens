@@ -4,6 +4,26 @@ import { pathToFileURL } from "node:url";
 
 export const staticPages = ["/", "/about", "/contact", "/methodology", "/red-teaming", "/services"];
 
+export const apacheConfig = `DirectoryIndex index.html
+DirectorySlash On
+
+RewriteEngine On
+
+# Direct requests for index.html resolve to the canonical directory URL.
+RewriteCond %{THE_REQUEST} \\s/+(.*/)?index\\.html[?\\s] [NC]
+RewriteRule ^(.*/)?index\\.html$ https://arabicaiquality.com/$1 [R=301,L,NE]
+
+# Directory URLs always keep their trailing slash.
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ https://arabicaiquality.com/$1/ [R=301,L,NE]
+
+# HTTPS and the non-www hostname are the only canonical site address.
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^arabicaiquality\\.com$ [NC]
+RewriteRule ^ https://arabicaiquality.com%{REQUEST_URI} [R=301,L,NE]
+`;
+
 async function listFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(entries.map((entry) => {
@@ -57,7 +77,7 @@ export async function exportStaticSite(projectRoot = process.cwd()) {
     filter: (path) => ![".lovable", "server", "node_modules"].some((name) => path.split(/[\\/]/).includes(name)),
   });
   await includeHostedAssets(destination);
-  await writeFile(resolve(destination, ".htaccess"), "DirectoryIndex index.html\n");
+  await writeFile(resolve(destination, ".htaccess"), apacheConfig);
   console.info("Static website exported to dist/static (upload this folder's contents to public_html).");
   return destination;
 }

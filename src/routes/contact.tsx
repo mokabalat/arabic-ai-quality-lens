@@ -12,7 +12,9 @@ export const Route = createFileRoute("/contact")({
       { name: "description", content: "Contact Arabic AI Quality for Arabic LLM evaluation, benchmarking and red-team testing in the UAE. Email Hi@ArabicAIQuality.com." },
       { property: "og:title", content: "Request an Arabic AI Evaluation | Arabic AI Quality" },
       { property: "og:description", content: "Let's measure your Arabic AI quality." },
+      { property: "og:url", content: "https://arabicaiquality.com/contact/" },
     ],
+    links: [{ rel: "canonical", href: "https://arabicaiquality.com/contact/" }],
   }),
   component: Contact,
 });

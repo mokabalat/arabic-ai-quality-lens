@@ -11,7 +11,9 @@ export const Route = createFileRoute("/services")({
       { name: "description", content: "LLM evaluation services in Arabic and English: benchmarking, hallucination and terminology testing, translation evaluation, chatbot testing and AI model validation." },
       { property: "og:title", content: "LLM Evaluation Services for Arabic AI | Arabic AI Quality" },
       { property: "og:description", content: "Arabic LLM testing & evaluation services: audits, benchmarking, QA methodology, translation and chatbot testing." },
+      { property: "og:url", content: "https://arabicaiquality.com/services/" },
     ],
+    links: [{ rel: "canonical", href: "https://arabicaiquality.com/services/" }],
   }),
   component: Services,
 });

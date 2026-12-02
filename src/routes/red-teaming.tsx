@@ -11,7 +11,9 @@ export const Route = createFileRoute("/red-teaming")({
       { name: "description", content: "Generative AI testing by red teaming: hallucination, ambiguity, bilingual consistency, prompt injection, policy compliance and terminology." },
       { property: "og:title", content: "AI & LLM Red Teaming in Arabic | Arabic AI Quality" },
       { property: "og:description", content: "Controlled adversarial testing of Arabic and bilingual AI systems." },
+      { property: "og:url", content: "https://arabicaiquality.com/red-teaming/" },
     ],
+    links: [{ rel: "canonical", href: "https://arabicaiquality.com/red-teaming/" }],
   }),
   component: RedTeaming,
 });

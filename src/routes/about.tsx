@@ -10,7 +10,9 @@ export const Route = createFileRoute("/about")({
       { name: "description", content: "Arabic AI Quality is an independent consultancy based in the UAE, specialising in Arabic AI and Arabic large language model evaluation for organisations, AI teams and researchers." },
       { property: "og:title", content: "About Arabic AI Quality | Arabic LLM Evaluation Specialist" },
       { property: "og:description", content: "An independent Arabic AI evaluation specialist focused on language, meaning and context." },
+      { property: "og:url", content: "https://arabicaiquality.com/about/" },
     ],
+    links: [{ rel: "canonical", href: "https://arabicaiquality.com/about/" }],
   }),
   component: About,
 });
@@ -26,7 +28,7 @@ function About() {
     <>
       <PageHero
         eyebrow="About"
-        title={<>Arabic AI quality and <span className="text-gradient">LLM evaluation specialist</span></>}
+        title={<>Arabic AI quality and <span className="text-gradient">LLM evaluation consultants</span></>}
         intro={<>
           <p>Arabic AI Quality is an independent consultancy based in the UAE. We specialise in Arabic AI and Arabic large language model evaluation for organisations, AI teams and researchers who need a careful, credible assessment.</p>
           <p className="mt-4">The practice is led by an evaluation consultant with professional training in generative AI, LLM evaluation and model performance assessment, focused on Arabic–English quality assurance.</p>

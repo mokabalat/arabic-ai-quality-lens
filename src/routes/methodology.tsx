@@ -13,7 +13,9 @@ export const Route = createFileRoute("/methodology")({
       { name: "description", content: "How we run AI model evaluation: fixed prompts, six weighted criteria, a 0–4 scale, severity caps and an error log for every finding." },
       { property: "og:title", content: "AI Model Evaluation Methodology | Arabic AI Quality" },
       { property: "og:description", content: "A method you can inspect: fixed prompts, six weighted criteria, a 0–4 scale and severity caps." },
+      { property: "og:url", content: "https://arabicaiquality.com/methodology/" },
     ],
+    links: [{ rel: "canonical", href: "https://arabicaiquality.com/methodology/" }],
   }),
   component: Methodology,
 });

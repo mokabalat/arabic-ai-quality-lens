@@ -41,7 +41,11 @@ describe("Static Apache export", () => {
     const entries = await readdir(destination);
     expect(entries).not.toContain("server");
     expect(entries).not.toContain(".lovable");
-    expect(await readFile(resolve(destination, ".htaccess"), "utf8")).toBe("DirectoryIndex index.html\n");
+    const apacheConfig = await readFile(resolve(destination, ".htaccess"), "utf8");
+    expect(apacheConfig).toContain("DirectorySlash On");
+    expect(apacheConfig).toContain("RewriteRule ^(.*/)?index\\.html$ https://arabicaiquality.com/$1 [R=301,L,NE]");
+    expect(apacheConfig).toContain("RewriteCond %{HTTP_HOST} !^arabicaiquality\\.com$ [NC]");
+    expect(apacheConfig).toContain("RewriteRule ^ https://arabicaiquality.com%{REQUEST_URI} [R=301,L,NE]");
   });
 
   it("refuses to export when a public page has not been prerendered", async () => {
